@@ -57,6 +57,14 @@ export const adminApi = {
   pricesStatus: () => adminRequest('/prices/status'),
   pricesPreview: (payload) => adminRequest('/prices/preview', { method: 'POST', body: JSON.stringify(payload) }),
   pricesApply: (payload) => adminRequest('/prices/apply', { method: 'POST', body: JSON.stringify(payload) }),
+  hiddenProducts: ({ q = '', filter = 'hidden', offset = 0, refresh = false } = {}) => {
+    const params = new URLSearchParams({ filter, offset: String(offset) });
+    if (q) params.set('q', q);
+    if (refresh) params.set('refresh', 'true');
+    return adminRequest(`/hidden-products?${params.toString()}`);
+  },
+  showHidden: (ids) => adminRequest('/hidden-products/show', { method: 'POST', body: JSON.stringify({ ids }) }),
+  hideShown: (ids) => adminRequest('/hidden-products/hide', { method: 'POST', body: JSON.stringify({ ids }) }),
 };
 
 export const api = {

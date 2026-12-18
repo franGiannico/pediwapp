@@ -3,6 +3,7 @@ import { adminApi, getAdminToken, setAdminToken } from '../../api/client.js';
 import coniferalLogo from '../../assets/coniferal-tienda-logo.png';
 import Dashboard from './Dashboard.jsx';
 import Prices from './Prices.jsx';
+import HiddenProducts from './HiddenProducts.jsx';
 
 function AdminLogin({ onLogin }) {
   const [password, setPassword] = useState('');
@@ -80,10 +81,15 @@ export default function Admin() {
         <button type="button" className={tab === 'prices' ? 'active' : ''} onClick={() => setTab('prices')}>
           Precios
         </button>
+        <button type="button" className={tab === 'hidden' ? 'active' : ''} onClick={() => setTab('hidden')}>
+          Ocultos
+        </button>
       </nav>
 
       <main className="admin-main">
-        {tab === 'dashboard' ? <Dashboard onExpired={logout} /> : <Prices onExpired={logout} />}
+        {tab === 'dashboard' && <Dashboard onExpired={logout} />}
+        {tab === 'prices' && <Prices onExpired={logout} />}
+        {tab === 'hidden' && <HiddenProducts onExpired={logout} />}
       </main>
     </div>
   );
