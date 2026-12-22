@@ -10,6 +10,9 @@ const ACCESS_REQUEST_URL = `https://wa.me/${ACCESS_REQUEST_PHONE}?text=${encodeU
   'Hola, quiero solicitar un código de acceso a Pediwapp.'
 )}`;
 
+// Página comercial de Pediwapp.
+const PEDIWAPP_URL = 'https://pediwapp.com.ar';
+
 export default function Login() {
   const [legajo, setLegajo] = useState('');
   const [dni, setDni] = useState('');
@@ -93,6 +96,10 @@ export default function Login() {
             Solicitar código de acceso
           </a>
         </div>
+
+        <a className="login-promo" href={PEDIWAPP_URL} target="_blank" rel="noopener noreferrer">
+          Solicitá tu propia tienda Pediwapp
+        </a>
       </div>
     </div>
   );

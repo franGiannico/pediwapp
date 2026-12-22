@@ -1347,6 +1347,20 @@ select {
   text-decoration: underline;
 }
 
+/* Link a la página comercial de Pediwapp, debajo del cartel */
+.login-card .login-promo {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #555;
+  text-decoration: underline;
+}
+
+.login-card .login-promo:hover {
+  color: #0b7a36;
+}
+
 /* Admin: productos ocultos */
 .hidden-filters {
   display: flex;
