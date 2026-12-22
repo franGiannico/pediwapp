@@ -11,7 +11,8 @@ const ACCESS_REQUEST_URL = `https://wa.me/${ACCESS_REQUEST_PHONE}?text=${encodeU
 )}`;
 
 // Página comercial de Pediwapp.
-const PEDIWAPP_URL = 'https://pediwapp.com.ar';
+// TODO: cambiar a 'https://pediwapp.com.ar' cuando el dominio esté funcionando.
+const PEDIWAPP_URL = 'https://pediwapp.netlify.app';
 
 export default function Login() {
   const [legajo, setLegajo] = useState('');
